@@ -1,0 +1,282 @@
+:root {
+    --ink: #172033;
+    --muted: #778195;
+    --line: rgba(123, 134, 157, 0.18);
+    --surface: rgba(255, 255, 255, 0.88);
+    --primary: #7057e8;
+    --primary-dark: #5941cf;
+    --danger: #d95050;
+    --success: #279a73;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(180, 211, 255, 0.7), transparent 25rem),
+        radial-gradient(circle at 88% 90%, rgba(213, 190, 255, 0.55), transparent 24rem),
+        linear-gradient(135deg, #f7f9fd 0%, #eef2fb 100%);
+}
+
+body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background-image: radial-gradient(rgba(112, 87, 232, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+}
+
+.container {
+    max-width: 1080px;
+    padding-top: 64px;
+    padding-bottom: 64px;
+}
+
+.container > .row {
+    align-items: flex-start;
+    margin: 0;
+}
+
+.container > .row > [class*="col-"] {
+    padding: 0;
+}
+
+#todoForm {
+    position: sticky;
+    top: 32px;
+    margin-right: 28px;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 24px;
+    background: var(--surface);
+    box-shadow: 0 24px 60px rgba(74, 88, 130, 0.14);
+    backdrop-filter: blur(18px);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    margin-bottom: 9px;
+    color: #586176;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.form-control {
+    height: 52px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    color: var(--ink);
+    background: rgba(248, 249, 253, 0.82);
+    box-shadow: none;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.form-control::placeholder {
+    color: #adb3c1;
+}
+
+.form-control:focus {
+    border-color: rgba(112, 87, 232, 0.65);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(112, 87, 232, 0.11);
+}
+
+select.form-control {
+    cursor: pointer;
+}
+
+#todoForm .btn-primary {
+    height: 52px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7d67ee, var(--primary));
+    box-shadow: 0 12px 24px rgba(112, 87, 232, 0.24);
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+#todoForm .btn-primary:hover {
+    background: linear-gradient(135deg, #7560df, var(--primary-dark));
+    box-shadow: 0 15px 28px rgba(112, 87, 232, 0.32);
+    transform: translateY(-2px);
+}
+
+#todoForm .btn-primary:active {
+    transform: translateY(0);
+}
+
+.privacy-note {
+    height: 0;
+}
+
+.privacy-note::after {
+    display: block;
+    margin: -14px 32px 0;
+    color: #969daf;
+    content: "Saved locally on this device";
+    font-size: 0.74rem;
+    text-align: center;
+    transform: translateY(88px);
+}
+
+#todoList {
+    display: grid;
+    gap: 12px;
+}
+
+#todoList .list-group-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    min-height: 84px;
+    margin: 0;
+    padding: 18px 18px 18px 22px;
+    border: 1px solid rgba(123, 134, 157, 0.14);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 10px 28px rgba(89, 103, 138, 0.08);
+    backdrop-filter: blur(12px);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+#todoList .list-group-item::before {
+    position: absolute;
+    top: 18px;
+    bottom: 18px;
+    left: 0;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    content: "";
+    background: #d5daE5;
+}
+
+#todoList .list-group-item.completed::before {
+    background: var(--success);
+}
+
+#todoList .list-group-item:hover {
+    border-color: rgba(112, 87, 232, 0.18);
+    box-shadow: 0 14px 34px rgba(89, 103, 138, 0.13);
+    transform: translateY(-2px);
+}
+
+#todoList strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-size: 0.98rem;
+    font-weight: 750;
+    line-height: 1.35;
+}
+
+#todoList .completed strong {
+    color: #9299a8;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+#todoList .badge {
+    min-width: 94px;
+    padding: 7px 9px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+#todoList .badge.completed {
+    color: #187657;
+    background: #e1f5ec;
+}
+
+#todoList .badge.not-completed {
+    color: #9b6c24;
+    background: #fff1d8;
+}
+
+#todoList .list-group-item > div {
+    display: flex;
+    gap: 7px;
+}
+
+#todoList .btn {
+    height: 36px;
+    padding: 7px 11px;
+    border-width: 1px;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+#todoList .btn-outline-info {
+    border-color: #dfe2ea;
+    color: #667085;
+}
+
+#todoList .btn-outline-info:hover {
+    border-color: #8070dc;
+    color: #634fd1;
+    background: #f5f2ff;
+    transform: translateY(-1px);
+}
+
+#todoList .btn-outline-danger {
+    border-color: #f0dede;
+    color: #c95b5b;
+}
+
+#todoList .btn-outline-danger:hover {
+    border-color: var(--danger);
+    color: #fff;
+    background: var(--danger);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 767.98px) {
+    .container {
+        max-width: 540px;
+        padding: 28px 18px 48px;
+    }
+
+    #todoForm {
+        position: static;
+        margin: 0 0 22px;
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .privacy-note::after {
+        display: none;
+    }
+
+    #todoList .list-group-item {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 12px;
+        padding: 16px 14px 16px 20px;
+    }
+
+    #todoList .list-group-item > div {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
